@@ -4,27 +4,23 @@ import React, { use } from 'react'
 import { useSearchParams } from 'next/navigation'
 import {
   Sheet,
-  SheetClose,
   SheetContent,
-  SheetDescription,
-  SheetFooter,
   SheetHeader,
   SheetTitle,
-  SheetTrigger,
 } from "@/components/ui/sheet"
 import Registerform from './components/register-form';
 import Loginform from './components/login-form';
 
 function Homepage() {
   const [openAuthSheet, setOpenAuthSheet] = React.useState(false);
-  const searchParams = useSearchParams();  
+  const searchParams = useSearchParams();
   const formType = searchParams.get('formType');
   return (
     <div className='flex flex-col'>
       <div className='bg-primary px-20 py-5 flex justify-between items-center'>
         <h1 className='text-xl font-bold text-white'>S . H . E . Y</h1>
         <Button variant={'outline'}
-        onClick={() => setOpenAuthSheet(true)}>Login</Button>
+          onClick={() => setOpenAuthSheet(true)}>Login</Button>
       </div>
 
       <div className='grid lg:grid-cols-2 items-center h-[85vh] px-20'>
@@ -42,30 +38,36 @@ function Homepage() {
         </div>
 
         <div className="col-span-1">
-          <img 
-          src = {'https://shey-travel-packages-booking.vercel.app/hero2.png'}
-          className ='h-96 w-full object-contain'
+          <img
+            src={'https://shey-travel-packages-booking.vercel.app/hero2.png'}
+            className='h-96 w-full object-contain'
           />
         </div>
-      </div>      
+      </div>
 
       {openAuthSheet && (
-      <Sheet
-      open={openAuthSheet}
-      onOpenChange={setOpenAuthSheet}
-      >
-      <SheetContent className='lg:min-w-[500px]'>
-        <SheetHeader>
-          <SheetTitle></SheetTitle>
-        </SheetHeader>
-      <div className='flex items-center justify-center h-screen'>
-        {formType==='register' ? <Registerform/> : <Loginform/>}
-      </div>
-      </SheetContent>
-    </Sheet>
+        <Sheet
+          open={openAuthSheet}
+          onOpenChange={setOpenAuthSheet}
+        >
+          <SheetContent className='lg:min-w-[500px]'>
+            <SheetHeader>
+              <SheetTitle></SheetTitle>
+            </SheetHeader>
+            <div className='flex items-center justify-center h-screen'>
+              {formType === 'register' ? <Registerform /> : <Loginform />}
+            </div>
+          </SheetContent>
+        </Sheet>
       )}
     </div>
   );
 }
 
-export default Homepage
+export default function HomepageWithSuspense() {
+  return (
+    <React.Suspense fallback={<div>Loading...</div>}>
+      <Homepage />
+    </React.Suspense>
+  )
+}
